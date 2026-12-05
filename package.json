@@ -1,0 +1,60 @@
+{
+  "name": "yutto-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Desktop wrapper that calls the original yutto serve over local JSON-RPC",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test:rpc": "node scripts/test-rpc.js",
+    "build:win": "electron-builder --win",
+    "build:dir": "electron-builder --win --dir",
+    "runtime:icon": "python scripts/make_icon.py"
+  },
+  "dependencies": {
+    "ws": "^8.23.1"
+  },
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "moe.nyakku.yutto.desktop",
+    "productName": "yutto Desktop",
+    "copyright": "Copyright © 2026 yutto desktop",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "rpc.js",
+      "settings.js",
+      "renderer/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "assets",
+        "to": "assets"
+      },
+      {
+        "from": "runtime",
+        "to": "runtime"
+      }
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "assets/app.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "yutto Desktop"
+    }
+  }
+}

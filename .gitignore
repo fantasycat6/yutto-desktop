@@ -1,0 +1,23 @@
+# 依赖与虚拟环境
+node_modules/
+.venv/
+
+# 本地打包用运行时（181 MB，不入库，见 docs/build.md 重新生成）
+runtime/
+
+# 构建产物
+dist/
+release/
+*.blockmap
+
+# 运行锁与日志
+.running.pid
+*.log
+
+# 测试与系统文件
+.test-downloads/
+.DS_Store
+Thumbs.db
+
+# WorkBuddy 项目数据
+.workbuddy/
