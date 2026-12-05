@@ -11,8 +11,8 @@
 
 从 [Releases](https://github.com/fantasycat6/yutto/releases) 获取：
 
-- **安装包**：`yutto Desktop Setup 0.1.0.exe` — 双击安装，约 167 MB。
-- **免安装版**：`win-unpacked.zip` — 解压即用，约 240 MB。
+- **安装包**：`yutto.Desktop.Setup.0.1.0.exe` — 双击安装，约 167 MB。
+- **免安装版**：`yutto-Desktop-0.1.0-win-x64.zip` — 解压即用，约 216 MB。
 
 两者都**内置 Python 3.13 + yutto 2.3.1 + FFmpeg**，目标机器无需安装任何运行环境。
 

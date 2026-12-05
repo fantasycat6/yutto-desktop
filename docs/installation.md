@@ -2,7 +2,7 @@
 
 ## 方式一：Windows 安装包（推荐）
 
-从仓库 [Releases](../../releases) 下载 `yutto Desktop Setup 0.1.0.exe`，双击安装。
+从仓库 [Releases](https://github.com/fantasycat6/yutto/releases) 下载 `yutto.Desktop.Setup.0.1.0.exe`，双击安装。
 
 - NSIS 安装程序，可选安装目录、桌面与开始菜单快捷方式。
 - **内置 Python 3.13 + yutto 2.3.1 + FFmpeg**，目标机器无需安装 Python、Node 或 FFmpeg。
@@ -10,7 +10,7 @@
 
 ## 方式二：免安装版
 
-下载 Release 里的 `win-unpacked` 压缩包，解压后运行 `yutto Desktop.exe`。内容与安装包一致，解压即用。
+下载 Release 里的 `yutto-Desktop-0.1.0-win-x64.zip`，解压后进入 `yutto Desktop` 目录，运行 `yutto Desktop.exe`。内容与安装包一致，解压即用。
 
 ## 方式三：源码运行
 
