@@ -1,15 +1,15 @@
 # yutto desktop
 
-[![Release](https://img.shields.io/github/v/release/fantasycat6/yutto)](https://github.com/fantasycat6/yutto/releases)
-[![Platform](https://img.shields.io/badge/platform-Windows-blue)](https://github.com/fantasycat6/yutto/releases)
+[![Release](https://img.shields.io/github/v/release/fantasycat6/yutto-desktop)](https://github.com/fantasycat6/yutto-desktop/releases)
+[![Platform](https://img.shields.io/badge/platform-Windows-blue)](https://github.com/fantasycat6/yutto-desktop/releases)
 
 给原版 [yutto](https://github.com/yutto-dev/yutto) 套一个桌面可视化界面。**下载核心零重写**：Electron 主进程在本机启动 `yutto serve`，前端通过本地 JSON-RPC WebSocket 调用解析、下载、取消、进度与产物接口。
 
-> 本仓库 `master` 分支是桌面版；`main` 分支保持原版 yutto 上游源码。
+> 本仓库是 yutto 的**非官方桌面封装**（独立仓库），下载核心来自 [yutto-dev/yutto](https://github.com/yutto-dev/yutto)，版权归其作者所有。
 
 ## 下载
 
-从 [Releases](https://github.com/fantasycat6/yutto/releases) 获取：
+从 [Releases](https://github.com/fantasycat6/yutto-desktop/releases) 获取：
 
 - **安装包**：`yutto.Desktop.Setup.0.1.0.exe` — 双击安装，约 167 MB。
 - **免安装版**：`yutto-Desktop-0.1.0-win-x64.zip` — 解压即用，约 216 MB。
