@@ -7,6 +7,7 @@ const fs = require('fs');
 const path = require('path');
 const settingsStore = require('./settings');
 const { RpcClient } = require('./rpc');
+const updater = require('./updater');
 
 let mainWindow = null;
 let tray = null;
@@ -242,7 +243,7 @@ async function startServer() {
   const token = crypto.randomBytes(24).toString('hex');
   currentToken = token;
   currentSettings = settings;
-  const env = { ...process.env, YUTTO_SERVER_TOKEN: token, PYTHONIOENCODING: 'utf-8' };
+  const env = updater.applyOverlayToEnv({ ...process.env, YUTTO_SERVER_TOKEN: token, PYTHONIOENCODING: 'utf-8' });
   status = { state: 'starting', detail: '正在启动 yutto serve…', version: '' };
   sendStatus();
 
@@ -323,12 +324,43 @@ function registerIpc() {
     }
   });
   ipcMain.handle('shell:openPath', async (_event, target) => shell.openPath(target));
+
+  // ---- yutto version check / update -------------------------------------
+  ipcMain.handle('version:local', () => updater.localInfo(settingsStore.load()));
+  ipcMain.handle('version:check', async () => {
+    const info = updater.localInfo(settingsStore.load());
+    return updater.checkLatest(info.current);
+  });
+  ipcMain.handle('version:update', async (_event, version) => {
+    const wasRunning = Boolean(rpc || child);
+    if (wasRunning) stopServer();
+    try {
+      const result = await updater.installUpdate(settingsStore.load(), version, (line) => appendLog('out', line));
+      if (wasRunning) {
+        try { await startServer(); } catch (_) { /* status already reports the error */ }
+      }
+      return { ok: true, ...result, restarted: wasRunning };
+    } catch (error) {
+      return { ok: false, error: error.message };
+    }
+  });
+  ipcMain.handle('version:rollback', async () => {
+    const wasRunning = Boolean(rpc || child);
+    if (wasRunning) stopServer();
+    const result = updater.rollback(settingsStore.load(), (line) => appendLog('out', line));
+    if (result.changed && wasRunning) {
+      try { await startServer(); } catch (_) { /* status already reports the error */ }
+    }
+    return { ok: true, ...result, restarted: wasRunning && result.changed };
+  });
+
   ipcMain.handle('app:quit', () => quitApp());
 }
 
 app.whenReady().then(() => {
   if (!gotSingleInstanceLock) return;
   registerIpc();
+  updater.cleanupStaging();
   createTray();
   createWindow();
   writeRunLock();

@@ -1,6 +1,6 @@
 {
   "name": "yutto-desktop",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Desktop wrapper that calls the original yutto serve over local JSON-RPC",
   "main": "main.js",
@@ -23,13 +23,14 @@
     "productName": "yutto Desktop",
     "copyright": "Copyright © 2026 yutto desktop",
     "directories": {
-      "output": "release"
+      "output": "release-v011"
     },
     "files": [
       "main.js",
       "preload.js",
       "rpc.js",
       "settings.js",
+      "updater.js",
       "renderer/**/*",
       "package.json"
     ],

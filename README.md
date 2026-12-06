@@ -11,8 +11,8 @@
 
 从 [Releases](https://github.com/fantasycat6/yutto-desktop/releases) 获取：
 
-- **安装包**：`yutto.Desktop.Setup.0.1.0.exe` — 双击安装，约 167 MB。
-- **免安装版**：`yutto-Desktop-0.1.0-win-x64.zip` — 解压即用，约 216 MB。
+- **安装包**：`yutto.Desktop.Setup.0.1.1.exe` — 双击安装，约 167 MB。
+- **免安装版**：`yutto-Desktop-0.1.1-win-x64.zip` — 解压即用，约 216 MB。
 
 两者都**内置 Python 3.13 + yutto 2.3.1 + FFmpeg**，目标机器无需安装任何运行环境。
 
@@ -24,6 +24,7 @@
 - 多 P 视频自动识别批量、选集范围可填。
 - 保存子目录自动识别 + 可逐条 / 批量修改。
 - 断点续传（沿用 yutto 原生能力）、实时进度（MB/s）、ASS 弹幕可选归档。
+- **yutto 版本检查与一键更新**：设置页顶部检查 PyPI 新版，一键更新装到用户目录的 overlay（不改内置运行时、无需管理员权限），可随时恢复内置版本。
 
 ## 快速开始
 

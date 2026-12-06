@@ -37,6 +37,20 @@ yutto 生成的 `.ass` 是**外挂字幕**：与视频同名、同目录，mp4 �
 - 代价：VLC / PotPlayer 默认只扫视频同级目录，字幕挪走后通常不再自动加载，需要手动挂载；mpv 可配 `sub-auto=fuzzy` 扫子目录。
 - 实现：主进程监听 `artifact_created` 事件，按设置归档。
 
+## yutto 版本检查与一键更新
+
+设置抽屉顶部的「yutto 版本」卡片：
+
+- **当前版本 / 内置版本 / 最新版本**：打开设置时自动读取本地版本；点「检查更新」查询 PyPI 最新版。
+- **一键更新**：发现有新版本时出现按钮。更新会把新版 yutto 安装到**用户数据目录的 overlay**（`%APPDATA%\yutto-desktop\yutto-overlay`），启动时通过 `PYTHONPATH` 优先加载它。内置的 Python / yutto / FFmpeg 不会被改动，因此装在 `Program Files` 也不需要管理员权限。
+  - 更新前会自动停止服务，完成后自动重启（如果之前在运行）。
+  - pip 源可在「运行环境 → pip 镜像源」修改；国内可填 `https://pypi.tuna.tsinghua.edu.cn/simple`。
+  - 详细下载日志写入「日志」抽屉。
+- **恢复内置版本**：删除 overlay 即可回到内置 yutto，同样会自动重启服务。
+- 版本比较按数字段进行，`2.10.0` 会正确识别为比 `2.3.1` 新。
+
+> 说明：更新只替换 Python 包（yutto 及其依赖），不更新桌面壳本身。桌面壳新版本仍需下载新安装包。
+
 ## 认证与安全
 
 - 服务端 token 每次启动随机生成，通过环境变量 `YUTTO_SERVER_TOKEN` 传给子进程，WebSocket 握手时校验，只监听 127.0.0.1。

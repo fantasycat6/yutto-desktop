@@ -8,6 +8,7 @@ runtime/
 # 构建产物
 dist/
 release/
+release-v*/
 *.blockmap
 
 # 运行锁与日志

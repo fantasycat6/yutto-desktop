@@ -252,6 +252,21 @@ input:focus, select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px v
 .help-section p { color: var(--muted); font-size: 12px; line-height: 1.8; }
 .help-section b { color: var(--text); }
 
+/* ============ Version card ============ */
+.version-section { padding-bottom: 18px; margin-bottom: 18px; border-bottom: 1px solid var(--border); }
+.version-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 14px; }
+.version-row { display: flex; align-items: baseline; gap: 8px; min-height: 24px; font-size: 12px; }
+.version-row.muted { color: var(--muted); font-size: 11px; }
+.version-label { width: 60px; flex: none; color: var(--muted); }
+.version-current { font-size: 15px; color: var(--text); font-variant-numeric: tabular-nums; }
+.version-source { font-size: 10px; color: var(--muted); background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 2px 7px; }
+.version-source.updated { color: var(--ok); border-color: var(--ok); }
+.version-hint { min-height: 17px; margin-top: 8px; font-size: 11px; color: var(--muted); line-height: 1.5; }
+.version-hint.ok { color: var(--ok); }
+.version-hint.info { color: var(--accent); }
+.version-hint.warn { color: var(--warn); }
+.version-actions { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+
 @media (max-width: 1100px) {
   .boards { grid-template-columns: 1fr; }
   .status-detail { display: none; }

@@ -97,6 +97,32 @@
 
     <!-- 设置页 -->
     <div class="drawer-body tab-panel" data-panel="settings">
+      <div class="settings-section version-section">
+        <h3>yutto 版本</h3>
+        <div class="version-card">
+          <div class="version-row">
+            <span class="version-label">当前版本</span>
+            <strong id="versionCurrent" class="version-current">—</strong>
+            <span id="versionSource" class="version-source"></span>
+          </div>
+          <div class="version-row muted">
+            <span class="version-label">内置版本</span>
+            <span id="versionBuiltin">—</span>
+          </div>
+          <div class="version-row muted">
+            <span class="version-label">最新版本</span>
+            <span id="versionLatest">点击检查</span>
+          </div>
+          <div id="versionHint" class="version-hint"></div>
+          <div class="version-actions">
+            <button id="checkUpdateBtn" class="btn btn-sm">检查更新</button>
+            <button id="updateYuttoBtn" class="btn btn-primary btn-sm hidden">一键更新</button>
+            <button id="rollbackYuttoBtn" class="btn btn-sm hidden">恢复内置版本</button>
+          </div>
+        </div>
+        <p class="section-note">更新装到用户目录，不改动内置运行时；可随时恢复。国内网络可在下方换 pip 镜像源。</p>
+      </div>
+
       <div class="settings-section">
         <h3>运行环境</h3>
         <p class="section-note">修改后需重启服务。打包版默认使用内置运行时，一般无需改动。</p>
@@ -104,6 +130,8 @@
         <input id="pythonExecutable" type="text" spellcheck="false" />
         <label for="yuttoExecutable">yutto 可执行文件（仅显示）</label>
         <input id="yuttoExecutable" type="text" spellcheck="false" />
+        <label for="pipIndexUrl">pip 镜像源（用于一键更新）</label>
+        <input id="pipIndexUrl" type="text" spellcheck="false" placeholder="https://pypi.org/simple" />
         <div class="grid-2">
           <div>
             <label for="ffmpeg">FFmpeg</label>

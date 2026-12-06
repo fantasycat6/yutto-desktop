@@ -58,6 +58,7 @@ function defaults() {
   return {
     pythonExecutable: defaultPythonExecutable(),
     yuttoExecutable: defaultYuttoExecutable(),
+    pipIndexUrl: 'https://pypi.org/simple',
     ffmpeg: defaultFfmpeg(),
     downloadRoot: defaultDownloadRoot(),
     tmpRoot: '',

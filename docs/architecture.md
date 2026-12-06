@@ -32,6 +32,7 @@
 | `preload.js` | 通过 `contextBridge` 暴露受限 API 给渲染进程 |
 | `rpc.js` | JSON-RPC 客户端：请求/响应匹配、通知分发、断线回调 |
 | `settings.js` | 配置读写（保存在 `userData/settings.json`）、默认路径解析（打包版走 `process.resourcesPath`） |
+| `updater.js` | yutto 版本检查（PyPI）、一键更新（安装到 userData overlay）、回滚、PYTHONPATH 注入 |
 | `renderer/index.html` | 界面结构：主区 + 设置/日志/帮助抽屉 |
 | `renderer/app.js` | 界面逻辑：解析、目录识别、下载提交、任务渲染、事件处理 |
 | `renderer/styles.css` | 主题变量与布局 |

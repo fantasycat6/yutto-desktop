@@ -53,5 +53,14 @@ A: 不需要。安装包和免安装版都内置了 Python 3.13 + yutto 2.3.1 + 
 **Q: 为什么 Windows 提示「未知发布者」？**
 A: 产物未做代码签名。点「更多信息」→「仍要运行」即可。要消除提示需 EV 证书签名。
 
+**Q: 一键更新会覆盖内置运行时吗？会需要管理员权限吗？**
+A: 不会。新版 yutto 装到用户数据目录的 overlay（`%APPDATA%\yutto-desktop\yutto-overlay`），启动时用 `PYTHONPATH` 优先加载，内置 Python / FFmpeg 完全不动。所以装在 `Program Files` 也不需要管理员权限，且随时可用「恢复内置版本」回退。
+
+**Q: 检查更新失败怎么办？**
+A: 默认是 PyPI 官方源，国内网络可能超时。到「设置 → 运行环境 → pip 镜像源」填 `https://pypi.tuna.tsinghua.edu.cn/simple` 后保存，再检查/更新。
+
+**Q: 更新后版本没变？**
+A: 更新会先停服务再重启；如果更新前服务没运行，下次点「启动服务」才生效。设置页「当前版本」会显示带「已更新到 x.x.x」标记。
+
 **Q: 根目录的 `yutto.exe` / `ffmpeg.exe` 有用吗？**
 A: 没用。`yutto.exe` 是 pip 生成的启动器，写死了本机 Python 绝对路径；`ffmpeg.exe` 与 `runtime/bin/ffmpeg.exe` 是同一文件。它们不进打包产物，已从项目里清理。

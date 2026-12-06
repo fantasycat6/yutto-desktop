@@ -4,8 +4,10 @@
 
 | 产物 | 路径 | 说明 |
 | --- | --- | --- |
-| NSIS 安装包 | `release/yutto Desktop Setup 0.1.0.exe` | 约 167 MB，可选安装目录 / 桌面 / 开始菜单快捷方式；发布到 GitHub 后文件名中的空格被规范化为点 |
-| 免安装目录 | `release/win-unpacked/yutto Desktop.exe` | 约 240 MB，打包为 `yutto-Desktop-0.1.0-win-x64.zip`（约 216 MB）发布 |
+| NSIS 安装包 | `release/yutto Desktop Setup 0.1.1.exe` | 约 167 MB，可选安装目录 / 桌面 / 开始菜单快捷方式；发布到 GitHub 后文件名中的空格被规范化为点 |
+| 免安装目录 | `release/win-unpacked/yutto Desktop.exe` | 约 240 MB，打包为 `yutto-Desktop-0.1.1-win-x64.zip`（约 216 MB）发布 |
+
+> 版本历史：v0.1.0 为首个发布；v0.1.1 新增 yutto 版本检查与一键更新（overlay 机制，不改动内置运行时）。
 
 两者都内置 Python 3.13 + yutto 2.3.1 + FFmpeg，目标机器不需要安装任何运行环境。
 

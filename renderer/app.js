@@ -48,7 +48,7 @@ function renderLog() {
 
 function fillForm(settings) {
   const fields = [
-    'pythonExecutable', 'yuttoExecutable', 'ffmpeg', 'downloadRoot', 'tmpRoot', 'authFile',
+    'pythonExecutable', 'yuttoExecutable', 'pipIndexUrl', 'ffmpeg', 'downloadRoot', 'tmpRoot', 'authFile',
     'subDirectory', 'danmakuSubdir', 'episodes', 'port', 'jobs', 'maxFetchWorkers', 'maxDownloadWorkers',
     'videoQuality', 'audioQuality', 'videoCodec', 'audioCodec'
   ];
@@ -74,6 +74,7 @@ function collectSettings() {
     ...base,
     pythonExecutable: get('pythonExecutable'),
     yuttoExecutable: get('yuttoExecutable'),
+    pipIndexUrl: get('pipIndexUrl') || 'https://pypi.org/simple',
     ffmpeg: get('ffmpeg'),
     downloadRoot: get('downloadRoot'),
     tmpRoot: get('tmpRoot'),
@@ -620,7 +621,103 @@ function switchTab(tab) {
   if (tab === 'logs') renderLog();
 }
 
+function setVersionHint(text, kind = '') {
+  const el = $('versionHint');
+  el.textContent = text || '';
+  el.className = `version-hint ${kind || ''}`.trim();
+}
+
+async function refreshLocalVersion() {
+  try {
+    const info = await api.getLocalVersion();
+    $('versionCurrent').textContent = info.current || '未知';
+    $('versionBuiltin').textContent = info.builtin || '未知';
+    $('versionLatest').textContent = '点击检查';
+    setVersionHint('');
+    const overlay = Boolean(info.overlay);
+    $('versionSource').textContent = overlay ? `已更新到 ${info.overlay}` : '内置版本';
+    $('versionSource').className = `version-source ${overlay ? 'updated' : ''}`.trim();
+    $('rollbackYuttoBtn').classList.toggle('hidden', !overlay);
+    $('updateYuttoBtn').classList.add('hidden');
+  } catch (error) {
+    setVersionHint(`读取版本失败：${error.message}`, 'warn');
+  }
+}
+
+async function checkForUpdate() {
+  setVersionHint('正在检查 PyPI…');
+  $('checkUpdateBtn').disabled = true;
+  try {
+    const result = await api.checkUpdate();
+    if (!result.ok) {
+      $('versionLatest').textContent = '检查失败';
+      setVersionHint(result.error, 'warn');
+      $('updateYuttoBtn').classList.add('hidden');
+      return;
+    }
+    $('versionLatest').textContent = result.latest;
+    if (result.hasUpdate) {
+      setVersionHint(`发现新版本 ${result.latest}，可一键更新。`, 'info');
+      $('updateYuttoBtn').textContent = `更新到 ${result.latest}`;
+      $('updateYuttoBtn').classList.remove('hidden');
+    } else {
+      setVersionHint('已是最新版本。', 'ok');
+      $('updateYuttoBtn').classList.add('hidden');
+    }
+  } catch (error) {
+    setVersionHint(`检查失败：${error.message}`, 'warn');
+  } finally {
+    $('checkUpdateBtn').disabled = false;
+  }
+}
+
+async function doUpdateYutto() {
+  const version = $('versionLatest').textContent.trim();
+  if (!version || version === '点击检查' || version === '检查失败') {
+    await checkForUpdate();
+    return;
+  }
+  if (!window.confirm(`将 yutto 更新到 ${version}？\n\n服务会短暂停止并自动重启；更新装到用户目录，可随时恢复内置版本。`)) return;
+  $('updateYuttoBtn').disabled = true;
+  setVersionHint(`正在更新到 ${version}，请稍候…`);
+  addLog(`开始更新 yutto 到 ${version}…`);
+  try {
+    const result = await api.updateYutto(version);
+    if (!result.ok) {
+      setVersionHint(`更新失败：${result.error}`, 'warn');
+      addLog(`更新失败：${result.error}`, 'err');
+      return;
+    }
+    setVersionHint(`已更新到 ${result.version}${result.restarted ? '，服务已重启' : '，下次启动服务生效'}。`, 'ok');
+    addLog(`yutto 已更新到 ${result.version}`);
+    await refreshLocalVersion();
+  } catch (error) {
+    setVersionHint(`更新失败：${error.message}`, 'warn');
+  } finally {
+    $('updateYuttoBtn').disabled = false;
+  }
+}
+
+async function doRollbackYutto() {
+  if (!window.confirm('恢复内置 yutto 版本？已下载到用户目录的更新会被删除。')) return;
+  $('rollbackYuttoBtn').disabled = true;
+  setVersionHint('正在恢复内置版本…');
+  try {
+    const result = await api.rollbackYutto();
+    setVersionHint(`已恢复内置版本 ${result.version || ''}${result.restarted ? '，服务已重启' : '，下次启动服务生效'}。`, 'ok');
+    addLog('已恢复内置 yutto 版本');
+    await refreshLocalVersion();
+  } catch (error) {
+    setVersionHint(`恢复失败：${error.message}`, 'warn');
+  } finally {
+    $('rollbackYuttoBtn').disabled = false;
+  }
+}
+
 function bindEvents() {
+  $('checkUpdateBtn').addEventListener('click', checkForUpdate);
+  $('updateYuttoBtn').addEventListener('click', doUpdateYutto);
+  $('rollbackYuttoBtn').addEventListener('click', doRollbackYutto);
   $('settingsBtn').addEventListener('click', () => openDrawer('settings'));
   $('helpBtn').addEventListener('click', () => openDrawer('help'));
   $('logQuickBtn').addEventListener('click', () => openDrawer('logs'));
@@ -705,6 +802,7 @@ async function init() {
   renderItems();
   renderTasks();
   addLog('就绪。设置确认后点击「启动服务」，再输入 B 站链接解析。');
+  refreshLocalVersion();
   setInterval(refreshTaskList, 2000);
 }
 
